@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Nunito', sans-serif;
+  --font-display: 'Fredoka', sans-serif;
+  --color-night: #150e25;
+  --color-panel: #231735;
+  --color-cream: #fff8eb;
+  --color-lavender: #ddd0fa;
+  --color-grape: #7952b3;
+  --color-mint: #bce8d5;
+  --color-sun: #ffda79;
+  --color-peach: #ffb8a8;
+  --animate-drift: drift 3.4s ease-in-out infinite alternate;
+  --animate-magic: magic 1.7s ease-out infinite;
+  --animate-spectrum: spectrum 2.5s linear infinite;
+  @keyframes drift {
+    from { transform: translateY(0); opacity: .55; }
+    to { transform: translateY(-9px); opacity: 1; }
+  }
+  @keyframes magic {
+    0% { transform: translate(0, 12px) rotate(-15deg) scale(.6); opacity: 0; }
+    35% { opacity: 1; }
+    100% { transform: translate(var(--flight, 12px), -40px) rotate(25deg) scale(1.05); opacity: 0; }
+  }
+  @keyframes spectrum {
+    to { filter: hue-rotate(360deg); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: #150e25;
+    color: #fff8eb;
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, button { font-family: var(--font-display); }
+  button:not(:disabled) { cursor: pointer; }
+  ::selection { background: #ffda79; color: #241137; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
